@@ -931,7 +931,7 @@ function renderContact() {
       <div class="cs-left">
         <div class="section-label light">Free Consultation</div>
         <h2 class="cs-left-title reveal-left">Let's Grow Your<br>Business Globally</h2>
-        <p class="cs-left-sub reveal-left reveal-d1">Fill the form and we'll get back to you within 2 business hours — or reach out directly via WhatsApp for an instant response.</p>
+        <p class="cs-left-sub reveal-left reveal-d1">Fill in the form, then send your prepared enquiry in WhatsApp. We aim to reply within 2 business hours after receiving it.</p>
         <div class="cs-contact-info reveal-left reveal-d2">
           <div class="cs-info-item">
             <div class="cs-info-icon">${I.pin}</div>
@@ -1027,17 +1027,17 @@ function renderContact() {
                   <label class="cs-form-label" for="cs-msg">Your Requirement</label>
                   <textarea class="cs-form-input cs-form-textarea" id="cs-msg" placeholder="Tell us about your current situation, monthly turnover, specific challenge or goal…" rows="3"></textarea>
                 </div>
-                <p class="cs-form-note">By submitting this form you agree to be contacted by Henry Corporation. We never share your data with third parties.</p>
+                <p class="cs-form-note">By sending this enquiry in WhatsApp you agree to be contacted by Henry Corporation. We never share your data with third parties.</p>
               </div>
             `}
           </div>`).join('')}
 
         <div class="cs-slide cs-slide--success" data-step="3">
           <div class="cs-success">
-            <div class="cs-success-icon">✓</div>
-            <h3 class="cs-success-title">Message Sent!</h3>
-            <p class="cs-success-sub">Thank you! We'll get back to you within 2 business hours. For an instant response, WhatsApp us directly.</p>
-            <a href="${waHref('Hi Henry Corporation, I just submitted a consultation request. Please get in touch!')}" class="btn-solid-coral" target="_blank" rel="noopener" style="margin-top:20px">${I.wa} WhatsApp Us Now</a>
+            <div class="cs-success-icon" aria-hidden="true">↗</div>
+            <h3 class="cs-success-title">Your WhatsApp message is ready</h3>
+            <p class="cs-success-sub">Press <strong>Send</strong> in WhatsApp to send your enquiry. If WhatsApp didn’t open, use the link below. If you already pressed Send, you don’t need to open it again.</p>
+            <a data-wa-retry class="btn-solid-coral" target="_blank" rel="noopener" style="margin-top:20px">${I.wa} Reopen WhatsApp</a>
           </div>
         </div>
 
@@ -1524,14 +1524,14 @@ function renderServicesLeadForm() {
                 <label class="slf-label" for="slf-msg">Message / Requirement</label>
                 <textarea class="slf-input slf-textarea" id="slf-msg" placeholder="Tell us about your products, current export status, and what you want to achieve internationally…" rows="3"></textarea>
               </div>
-              <button type="submit" class="slf-submit">Get My Expansion Roadmap ${I.arrow}</button>
+              <button type="submit" class="slf-submit">Continue to WhatsApp ${I.arrow}</button>
               <p class="slf-privacy">Your information is 100% confidential. We never share data with third parties.</p>
             </form>
             <div class="slf-success" id="slf-success" hidden>
-              <div class="cs-success-icon">✓</div>
-              <h3 class="cs-success-title">Request Received!</h3>
-              <p class="cs-success-sub">Thank you! We'll reach out within 2 business hours to discuss your expansion goals. Check WhatsApp for a quick confirmation.</p>
-              <a href="${waHref('Hi Henry Corporation! I just submitted an expansion roadmap request. Looking forward to speaking with you.')}" class="btn-solid-coral" target="_blank" rel="noopener" style="margin-top:20px;display:inline-flex">${I.wa} Confirm on WhatsApp</a>
+              <div class="cs-success-icon" aria-hidden="true">↗</div>
+              <h3 class="cs-success-title">Your WhatsApp message is ready</h3>
+              <p class="cs-success-sub">Press <strong>Send</strong> in WhatsApp to send your enquiry. If WhatsApp didn’t open, use the link below. If you already pressed Send, you don’t need to open it again.</p>
+              <a data-wa-retry class="btn-solid-coral" target="_blank" rel="noopener" style="margin-top:20px;display:inline-flex">${I.wa} Reopen WhatsApp</a>
             </div>
           </div>
         </div>
@@ -1990,6 +1990,14 @@ function initStatCounters() {
   items.forEach(el => io.observe(el));
 }
 
+function prepareWhatsAppHandoff(text, panel) {
+  const href = waHref(text);
+  const retry = panel?.querySelector('[data-wa-retry]');
+  if (retry) retry.href = href;
+  window.open(href, '_blank', 'noopener');
+  return retry;
+}
+
 function initContactSlider() {
   let step = 0;
   const selections = {};
@@ -2018,7 +2026,7 @@ function initContactSlider() {
     promptEl.textContent = prompts[Math.min(step, 2)];
     backBtn.classList.toggle('hidden', step === 0);
     nextBtn.innerHTML = step === 2
-      ? `Send Enquiry ${I.arrow}`
+      ? `Continue to WhatsApp ${I.arrow}`
       : `Next ${I.arrow}`;
   }
 
@@ -2066,13 +2074,14 @@ function initContactSlider() {
       `Please get in touch at your earliest convenience!`,
     ].filter(Boolean).join('\n');
 
-    window.open(waHref(text), '_blank', 'noopener');
+    const retry = prepareWhatsAppHandoff(text, successSlide);
 
     slides[step].classList.remove('active');
     if (successSlide) successSlide.classList.add('active');
     if (navRow) navRow.style.display = 'none';
-    counter.textContent = '✓ Done';
-    promptEl.textContent = 'Your message has been prepared';
+    counter.textContent = 'WhatsApp';
+    promptEl.textContent = 'Send your enquiry in WhatsApp';
+    retry?.focus();
   });
 
   backBtn.addEventListener('click', () => { if (step > 0) goTo(step - 1); });
@@ -2121,10 +2130,11 @@ function initServicesLeadForm() {
       `Please send me a personalised expansion roadmap!`,
     ].filter(Boolean).join('\n');
 
-    window.open(waHref(text), '_blank', 'noopener');
+    const retry = prepareWhatsAppHandoff(text, success);
 
     form.hidden = true;
     if (success) success.hidden = false;
+    retry?.focus();
   });
 }
 
