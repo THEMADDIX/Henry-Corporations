@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f7fe">
+<title>GST registration | Henry Corporation design preview</title>
+<style>
+:root{color-scheme:light;--paper:#f5f7fe;--white:#fff;--ink:#16264a;--muted:#455574;--blue:#2847b2;--blue-dark:#1a338e;--line:#cdd8f0;--soft:#eaf0ff;--focus:#b86115;--radius:23px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:var(--blue);text-underline-offset:.22em}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{width:min(100% - 44px,1080px);margin-inline:auto}
+.header{background:rgba(255,255,255,.86);border-bottom:1px solid var(--line)}
+.head{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:780;letter-spacing:.02em;color:var(--ink);text-decoration:none;line-height:1.2}
+.mark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:var(--blue);color:white;font-size:21px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.025em;margin-top:3px}
+.flag{display:inline-flex;align-items:center;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--blue-dark);font-size:11px;font-weight:750;letter-spacing:.04em}
+main{padding-block:30px 64px}
+.crumb{display:inline-block;margin-bottom:24px;font-size:.88rem;font-weight:700;text-decoration:none}
+.crumb:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(255px,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.tag,.eyebrow{color:var(--blue);font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.tag{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-bottom:14px}
+h1{font-size:clamp(2.55rem,6.5vw,5.15rem);letter-spacing:-.065em}
+.lead{color:var(--muted);max-width:53ch;margin-top:16px;font-size:clamp(1.04rem,2.2vw,1.23rem)}
+.panel,.aside{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 13px 36px rgba(40,71,178,.06)}
+@supports(backdrop-filter:blur(12px)){.panel,.aside{background:rgba(255,255,255,.86);backdrop-filter:blur(12px)}}
+.panel{padding:clamp(19px,4vw,32px)}
+.audience{background:linear-gradient(130deg,#e6eeff,#f5f7ff);margin-top:28px}
+.audience p:last-child{margin-top:9px;color:var(--ink);max-width:62ch}
+.aside{padding:25px}
+.aside h2{font-size:1.55rem;margin-block:8px 11px}
+.aside p:not(.eyebrow){font-size:.93rem;color:var(--muted)}
+.aside dl{margin:20px 0 0}
+.aside dt{font-size:.89rem;font-weight:800;margin-top:14px}
+.aside dd{margin:3px 0;color:var(--muted);font-size:.87rem}
+.steps{margin-top:34px}
+.steps h2,.check h2{font-size:clamp(1.6rem,4vw,2.26rem);letter-spacing:-.033em}
+.step-list{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:14px}
+.step-list li{display:grid;grid-template-columns:36px 1fr;gap:13px;align-items:start}
+.step-list strong{display:block;font-size:1.02rem}
+.step-list p{color:var(--muted);font-size:.94rem}
+.count{display:grid;place-items:center;height:36px;border-radius:11px;background:#e0e9ff;color:var(--blue-dark);font-size:.83rem;font-weight:800}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 18px;border-radius:13px;font-weight:760;text-decoration:none;border:1px solid transparent}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:var(--blue-dark)}
+.secondary{background:var(--white);border-color:#aabde9;color:var(--blue-dark)}
+.secondary:hover{background:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.check{margin-top:28px;scroll-margin-top:18px}
+.check h2{margin-block:7px 10px}
+.check .intro,.hint{color:var(--muted);font-size:.92rem}
+fieldset{padding:0;border:0;margin:20px 0 0;min-inline-size:0}
+legend{font-weight:780;margin-bottom:9px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{position:relative;display:inline-flex}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;border:1px solid #aabde9;border-radius:11px;background:#fff;color:var(--blue-dark);font-size:.92rem;cursor:pointer}
+.choice:hover span,.choice input:checked+span{background:#e2ebff;border-color:var(--blue);color:var(--blue-dark)}
+.choice input:checked+span{box-shadow:inset 0 0 0 1px var(--blue);font-weight:760}
+.choice input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+#choose-actions{margin-top:24px}
+.result{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
+.result h3{font-size:1.3rem;margin:6px 0 12px}
+.result ul{padding-left:1.35em;margin:0 0 14px}
+.result li{margin-block:7px}
+.result .ctas{margin-top:16px}
+#sources{margin-top:13px;color:var(--muted);font-size:.84rem}
+#notice,#copy-feedback{min-height:1.5em;color:var(--blue-dark);font-size:.9rem;margin-top:8px}
+dialog{width:min(520px,calc(100% - 32px));border:1px solid var(--line);border-radius:23px;color:var(--ink);padding:25px;box-shadow:0 30px 85px rgba(16,28,70,.22)}
+dialog::backdrop{background:rgba(22,38,74,.43)}
+dialog h2{margin-block:4px 12px;font-size:1.62rem}
+dialog p{font-size:.92rem;color:var(--muted)}
+textarea{display:block;width:100%;min-height:120px;padding:12px;border:1px solid #aabde9;border-radius:12px;color:var(--ink);background:#f6f8ff;margin-block:14px}
+footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--muted);font-size:.84rem}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.aside{display:none}.wrap{width:min(100% - 34px,600px)}main{padding-top:24px}}
+@media(max-width:420px){.ctas .primary,.ctas .secondary{width:100%}.head{min-height:62px}.brand{font-size:.84rem}.mark{width:34px;height:34px}.flag{font-size:.63rem}}
+@media(prefers-reduced-transparency:reduce){.panel,.aside,.header{background:#fff;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="head wrap">
+    <a class="brand" href="/index.html"><span class="mark" aria-hidden="true">H</span><span>HENRY CORPORATION<small>Business services</small></span></a>
+    <span class="flag">DESIGN PREVIEW</span>
+  </div>
+</header>
+<main class="wrap">
+  <a class="crumb" href="/services.html">← All services</a>
+  <div class="grid">
+    <div>
+      <section aria-labelledby="service-title">
+        <span class="tag">GST &amp; compliance</span>
+        <h1 id="service-title">GST registration</h1>
+        <p class="lead">See what’s involved and get a starter document checklist before you enquire.</p>
+        <div class="panel audience">
+          <p class="eyebrow">Who it’s for</p>
+          <p>New and existing businesses considering GST registration, including local shops, online sellers and service providers.</p>
+        </div>
+        <div class="steps">
+          <h2>What happens next</h2>
+          <ol class="step-list">
+            <li><span class="count" aria-hidden="true">1</span><div><strong>Tell us about your business</strong><p>Start with how your business is set up and how you use your premises.</p></div></li>
+            <li><span class="count" aria-hidden="true">2</span><div><strong>Get your document checklist</strong><p>See which business and address documents to get ready.</p></div></li>
+            <li><span class="count" aria-hidden="true">3</span><div><strong>Review and proceed</strong><p>Confirm your scope, fee and any extra requirements with Henry before starting.</p></div></li>
+          </ol>
+        </div>
+        <div class="ctas">
+          <a class="primary" href="#checklist">Get my document checklist <span aria-hidden="true">→</span></a>
+          <button class="secondary" type="button" data-enquiry>Preview a WhatsApp enquiry</button>
+        </div>
+      </section>
+      <section class="panel check" id="checklist" aria-labelledby="check-title">
+        <p class="eyebrow">Document checklist</p>
+        <h2 id="check-title" tabindex="-1">Tell us about your setup</h2>
+        <p class="intro">No personal details or document uploads needed.</p>
+        <form id="setup">
+          <fieldset>
+            <legend>Business type</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="business" value="sole" required><span>Proprietorship</span></label>
+              <label class="choice"><input type="radio" name="business" value="partnership"><span>Partnership</span></label>
+              <label class="choice"><input type="radio" name="business" value="llp"><span>LLP</span></label>
+              <label class="choice"><input type="radio" name="business" value="company"><span>Private limited</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Business premises</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="premises" value="owned" required><span>Owned</span></label>
+              <label class="choice"><input type="radio" name="premises" value="leased"><span>Rented / leased</span></label>
+              <label class="choice"><input type="radio" name="premises" value="consent"><span>Used with consent</span></label>
+            </div>
+          </fieldset>
+          <div class="ctas" id="choose-actions"><button class="primary" type="submit">Show my checklist</button></div>
+        </form>
+        <div class="result" id="result" hidden>
+          <p class="eyebrow" id="chosen"></p>
+          <h3 id="result-title" tabindex="-1">Your starter checklist</h3>
+          <ul id="documents"></ul>
+          <p class="hint">This is a starting point. Confirm what applies to your state and case before filing.</p>
+          <div class="ctas">
+            <button class="secondary" id="copy-checklist" type="button">Copy checklist</button>
+            <button class="primary" type="button" data-enquiry>Preview WhatsApp enquiry</button>
+          </div>
+          <p id="notice" role="status"></p>
+        </div>
+        <p id="sources">Reference: <a href="https://tutorial.gst.gov.in/userguide/registration/Apply_for_Registration_Normal_Taxpayer.htm" rel="noopener noreferrer" target="_blank">GST Portal registration guide</a>.</p>
+      </section>
+    </div>
+    <aside class="aside" aria-label="At a glance">
+      <p class="eyebrow">At a glance</p>
+      <h2>Know what to prepare</h2>
+      <p>Use the checklist to get organised. You can decide whether to enquire after you’ve seen it.</p>
+      <dl><dt>Bring later</dt><dd>Business details and address proof relevant to your setup.</dd>
+      <dt>Not needed here</dt><dd>PAN numbers, ID uploads, passwords or OTPs.</dd>
+      <dt>Before filing</dt><dd>Review what Henry will do and agree on the service fee.</dd></dl>
+    </aside>
+  </div>
+</main>
+<dialog id="enquiry" aria-labelledby="enquiry-title">
+  <p class="eyebrow">Preview only</p>
+  <h2 id="enquiry-title">Review your WhatsApp draft</h2>
+  <p>No message will be sent from this preview. Edit or copy the draft if you want to keep it.</p>
+  <label for="message" hidden>WhatsApp draft</label>
+  <textarea id="message" aria-label="WhatsApp draft"></textarea>
+  <div class="ctas"><button type="button" class="primary" id="copy-message">Copy message</button><form method="dialog"><button class="secondary">Back</button></form></div>
+  <p id="copy-feedback" role="status"></p>
+</dialog>
+<footer><div class="wrap">Henry Corporation · Website concept. This preview doesn’t collect or send your information.</div></footer>
+<script>
+"use strict";
+const business = {
+  sole:{name:"Proprietorship",doc:"Proprietor’s PAN details and photograph."},
+  partnership:{name:"Partnership",doc:"Firm PAN, partnership deed and partner details."},
+  llp:{name:"LLP",doc:"LLP PAN, incorporation or registration proof, and designated partner details."},
+  company:{name:"Private limited company",doc:"Company PAN, incorporation proof and director details."}
+};
+const premises = {
+  owned:{name:"Owned premises",doc:"One suitable ownership document for the premises, such as a property tax receipt or electricity bill."},
+  leased:{name:"Rented / leased premises",doc:"Rent or lease agreement. Have the owner’s supporting premises proof ready if applicable."},
+  consent:{name:"Premises used with consent",doc:"Owner’s consent letter and supporting proof of ownership."}
+};
+function selection(b,p){return {b:business[b],p:premises[p]};}
+function checklist(info){return [info.b.doc,info.p.doc,"Details and photograph of the authorised signatory, plus authorisation if applicable."];}
+function draft(info){return ["Hi Henry Corporation, I’d like help with GST registration.",info.b&&"Business type: "+info.b.name+".",info.p&&"Premises: "+info.p.name+".","Please confirm the documents needed, scope and service fee."].filter(Boolean).join("\n");}
+const setup=document.getElementById("setup"), result=document.getElementById("result"), dialog=document.getElementById("enquiry"), msg=document.getElementById("message");
+const current=()=>{const f=new FormData(setup);return selection(f.get("business"),f.get("premises"));};
+document.querySelector('a[href="#checklist"]').addEventListener("click",()=>document.getElementById("check-title").focus({preventScroll:true}));
+setup.addEventListener("change",()=>{result.hidden=true;document.getElementById("notice").textContent="";});
+setup.addEventListener("submit",e=>{
+  e.preventDefault();const info=current();if(!info.b||!info.p)return;
+  document.getElementById("chosen").textContent=info.b.name+" · "+info.p.name;
+  document.getElementById("documents").replaceChildren(...checklist(info).map(s=>{const li=document.createElement("li");li.textContent=s;return li;}));
+  result.hidden=false;document.getElementById("result-title").focus();
+});
+async function copy(value,feedback,fallback){
+  try{await navigator.clipboard.writeText(value);feedback.textContent="Copied.";return;}
+  catch{
+    if(fallback){fallback.focus();fallback.select();feedback.textContent="Text selected. Use your device’s Copy command.";}
+    else {
+      const field=document.createElement("textarea");field.value=value;field.readOnly=true;
+      feedback.before(field);field.focus();field.select();feedback.textContent="Text selected. Use your device’s Copy command.";
+      field.addEventListener("blur",()=>field.remove(),{once:true});
+    }
+  }
+}
+document.getElementById("copy-checklist").addEventListener("click",()=>{
+ const info=current();if(!info.b||!info.p)return;
+ copy("GST registration: "+info.b.name+" / "+info.p.name+"\n"+checklist(info).map(s=>"• "+s).join("\n"),document.getElementById("notice"));
+});
+for(const btn of document.querySelectorAll("[data-enquiry]")){
+ btn.addEventListener("click",()=>{msg.value=draft(current());document.getElementById("copy-feedback").textContent="";dialog.showModal();});
+}
+document.getElementById("copy-message").addEventListener("click",()=>copy(msg.value,document.getElementById("copy-feedback"),msg));
+</script>
+</body>
+</html>
